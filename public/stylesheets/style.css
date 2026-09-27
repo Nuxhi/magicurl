@@ -1,12 +1,14 @@
 body {
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  background-color: var(--background);
 }
 
 a {
   color: #00B7FF;
 }
 
-main {
+section {
+  background-color: red ;
   margin: 100px auto;
   width: 70%;
   
@@ -85,4 +87,12 @@ main {
   justify-content: center;
   margin-top: 10px;
   list-style: none;
+}
+
+
+.second-container {
+
+  width: 100%;
+  background-color: var(--background2);
+  color: white;
 }
