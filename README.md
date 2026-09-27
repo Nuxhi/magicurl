@@ -58,3 +58,19 @@ userHistory -> permet a l'utilisateur de suivre l'activité des url. permet de l
 worldHistory -> Permet de voir l'historique de tous les liens créer
 
 **Version du 26/09/2026** 
+
+
+## Commande d'installation : 
+
+[**NodeJs est requis.**](https://nodejs.org/en/download)
+* *Version du projet : v24.21.0 * *
+
+> [Doc express](https://expressjs.com/en/5x/starter/basic-routing/)
+
+```
+npm install
+```
+
+```
+set DEBUG=myapp:* & npm start
+```

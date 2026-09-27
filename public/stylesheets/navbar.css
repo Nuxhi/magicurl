@@ -1,0 +1,82 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.nav {
+    display: flex;
+    margin: 0 auto;
+    width: 70%; 
+    margin-top: 20px;
+}
+
+.nav ul {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    align-items: center;
+    list-style: none;
+}
+
+.nav .left, .nav .right {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espace entre les éléments dans left/right */
+}
+
+.nav .center {
+    margin: 0 auto;
+    background-color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 1px solid black;
+    display: flex;
+    /*Pourquoi il n'est pas centré ?*/
+}
+
+.nav .center a {
+    padding: 10px;
+    margin: 0 10px;
+}
+
+.nav .center a:hover {
+    background-color: rgba(255, 255, 255, 0.534);
+    border-radius: 10px;
+}
+
+.nav a {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    padding: 5px 10px;
+    font-size: 16px;
+}
+
+.nav .register-btn {
+    background-color: #000203;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 25px;
+}
+
+@media (max-width: 1300px) {
+    .nav .center {     /* ⭐ Sélecteur identique à celui du CSS principal */
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .nav {
+        width: 90%;
+    }
+
+    .nav .register-btn {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+}
