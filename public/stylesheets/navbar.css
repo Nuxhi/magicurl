@@ -48,18 +48,18 @@
 }
 
 .nav a {
-    color: rgb(0, 0, 0);
+    color: var(--nav-a-color);
     text-decoration: none;
     padding: 5px 10px;
     font-size: 16px;
 }
 
 .nav .register-btn {
-    background-color: #000203;
-    color: white;
+    background-color: var(--btn-color);
+    color: var(--btn-text-color);
     border: none;
-    padding: 15px 20px;
-    border-radius: 25px;
+    padding: var(--btn-padding);
+    border-radius: var(--btn-border-radius);
 }
 
 @media (max-width: 1300px) {

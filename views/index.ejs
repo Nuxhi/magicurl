@@ -7,6 +7,7 @@
   
   <link rel="stylesheet" href="/stylesheets/style.css">
   <link rel="stylesheet" href="/stylesheets/navbar.css">
+  <link rel="stylesheet" href="/stylesheets/root.css">
 
   <title>Magic url</title>
 </head>
@@ -15,29 +16,52 @@
     <%- include('layouts/navbar') %>
     
     <main>
-      <div class="titre">
+      <div class="main-container">
 
-        <h1>  Des liens courts. <br> 
-          <span class="italique"> Un impact qui dure. </span>
-        </h1>
-      
+          <h1>  Des liens courts. <br> 
+            <span class="italique"> Un impact qui dure. </span>
+          </h1>
+
         <p> Transformez vos longues URLs en liens élégants, traçables et prêts à etre partagés partout.</p>
       
       </div>
       
-      <div class="input">
-        <input type="text" placeholder="Collez votre lien ici">
-        <button class="">Raccourcir</button>
+      <div class="action">
+        
+        <div class="input">
+          <input type="text" placeholder="Collez votre lien ici">  <button class="short-btn">Raccourcir</button>
+        </div>
+
+        <ul class="list">
+          <li>Gratuit - </li>
+          <li>Rapide - </li>
+          <li>Fiable</li>
+        </ul>
+
       </div>
-    
+
+
+      <div class="data">
+        <ul>
+          <li> +99K <br> Liens raccourcis</li>
+          <li> +100K <br> Utilisateurs satisfaits</li>
+          <li>0.5ms <br> Temps de réponse</li>
+        </ul>
+      </div>
+
+      <!-- 
+      <div class="explication">
+        <ul>
+          <li>Raccourcissez vos liens en un seul clic.</li>
+          <li>Suivez les performances de vos liens avec des statistiques détaillées.</li>
+          <li>Partagez facilement vos liens sur les réseaux sociaux et par e-mail.</li>
+        </ul> 
+    </div>
+    -->
+      
     </main>
 
-    <div class="explication">
-      <ul>
-        <li>Raccourcissez vos liens en un seul clic.</li>
-        <li>Suivez les performances de vos liens avec des statistiques détaillées.</li>
-        <li>Partagez facilement vos liens sur les réseaux sociaux et par e-mail.</li>
-    </div>
+
 
     
 </body>

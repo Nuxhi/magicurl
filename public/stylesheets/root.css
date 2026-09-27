@@ -1,0 +1,23 @@
+:root {
+  --btn-color: #000203;
+  --btn-hover: #333;
+  --btn-text-color: white;
+
+  --btn-border-radius: 25px;
+  
+  --btn-padding: 15px 20px;
+  --btn-padding-long: 20px 30px;
+
+
+  --background-color: #F5F5F5;
+  --nav-bg-color: #fff;
+
+  --nav-a-color: rgb(0, 0, 0);
+  --nav-a-hover-color: #333;
+
+  /*test bg*/
+  --t-1: red;
+  --t-2: green;
+  --t-3: yellow;
+
+}
