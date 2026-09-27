@@ -20,4 +20,11 @@
   --t-2: green;
   --t-3: yellow;
 
+
+
+  /*background*/
+  --background: oklch(0.985 0.008 90);
+  --background2: #070D18;
+;
+
 }
