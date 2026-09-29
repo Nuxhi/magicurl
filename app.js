@@ -4,8 +4,13 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+
+
+
+// déclaration des routes
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var linksRouter = require('./routes/links');
 
 var app = express();
 
@@ -24,6 +29,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 //le dossier routes, sinon il y aura une erreur 404
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/shorturl', linksRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
