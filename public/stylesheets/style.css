@@ -55,12 +55,55 @@ Barre pour taper le lien a réduire
   margin: 100px 0 0 auto;
   width: 100%;
   padding: 10px;
+  box-sizing: border-box;
 
-  border-radius: 20px;
-  border: 2px solid black ;
-  /*objectif effet multicolor*/
+  border-radius: 40px;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#F5F5F5, #F5F5F5) padding-box,
+    linear-gradient(90deg, #a8e4ff, #c670d0, #c7576a, #eddd53, #a8e4ff) border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 300% 100%;
+  background-position: 0 0, 0% 0%;
+  animation: input-border 8s linear infinite;
+}
 
-  background: #F5F5F5;
+.action .input:hover {
+  border: 4px solid transparent;
+  animation: input-hover 1s linear infinite;
+}
+
+.action .input:focus-within {
+  animation: input-stop 1s linear infinite;
+}
+
+@keyframes input-border {
+  0% {
+    background-position: 0 0, 0% 0%;
+  }
+  100% {
+    background-position: 0 0, 100% 0%;
+  }
+}
+
+@keyframes input-hover {
+  0% {
+    background-position: 0 0, 0% 0%;
+  }
+
+  50% {
+    background-position: 0 0, 50% 0%;
+  }
+
+  100% {
+    background-position: 0 0, 0% 0%;
+  }
+}
+
+@keyframes input-stop {
+  0% {
+    background-position: 0 0, 0% 0%;
+  }
 }
 
 /*
