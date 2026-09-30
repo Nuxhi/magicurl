@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
 body {
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
   background-color: var(--background);
@@ -7,11 +10,26 @@ a {
   color: #00B7FF;
 }
 
+.title {
+  font-family: "Inter", sans-serif;
+  color: rgb(0, 0, 0);
+  letter-spacing: -2px;
+}
+
+.italique {
+  display: block;
+  margin-top: -25px;
+  font-family: "Baskervville", serif;
+  font-style: italic;
+  color: black;
+  font-size: 80px;
+  letter-spacing: 2px;
+}
+
+
 section {
-  background-color: red ;
   margin: 100px auto;
   width: 70%;
-  
 }
 
 .main-container {
@@ -21,17 +39,23 @@ section {
 }
 
 .main-container p {
+  margin-top: 20px;
   font-size: 20px;
-  color: green;
+  font-family: "Inter", sans-serif;
+  color: var(--text-color);
 }
 
+
+/*
+Barre pour taper le lien a réduire
+*/
 .action .input {
   display: flex;
   margin-top: 20px;
   margin: 100px 0 0 auto;
   width: 100%;
   padding: 10px;
-  
+
   border-radius: 20px;
   border: 2px solid black ;
   /*objectif effet multicolor*/
@@ -39,6 +63,9 @@ section {
   background: #F5F5F5;
 }
 
+/*
+Bouton raccourcir le lien
+*/
 .action .input .short-btn {
   transition: 0.3s;
   background-color: var(--btn-color);
@@ -55,7 +82,7 @@ section {
   cursor: pointer;
 }
 
-
+/*vrai input*/
 .action .input input {
   width: 100%;
   border: none;
@@ -64,6 +91,7 @@ section {
   outline: none;
 }
 
+/*text des infos clée de l'application*/
 .action ul  {
   display: flex;
   gap: 10px;
@@ -74,25 +102,113 @@ section {
 
 }
 
+/*text des infos clée de l'application*/
 .data {
   margin: 50px auto; 
   font-size: 20px;
-  background: var(--t-1);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .data ul {
   display: flex;
-  gap: 20em;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 2em;
+  margin: 10px 0 250px 0;
+
   align-items: center;
   justify-content: center;
-  margin-top: 10px;
+  list-style: none;
+  
+  box-sizing: border-box;
+  justify-content: space-evenly;
+  align-items: center;
   list-style: none;
 }
 
+.data ul li {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.data-number {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.data-text {
+  font-size: 16px;
+  /*
+  a mettre en gris
+  */
+  color: var(--text-color);
+}
 
 .second-container {
 
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
   width: 100%;
+  padding: 50px 7%;
+  box-sizing: border-box;
+
   background-color: var(--background2);
   color: white;
+}
+
+.second-container h2 {
+  grid-column: 1 / -1;
+  width: 100%;
+  font-family: "Baskervville", serif;
+  font-style: italic;
+  font-size: 70px;
+  text-align: right;
+  margin: 0;
+}
+
+.second-container article {
+  margin-top: 150px;
+  border-top: 10px solid;
+  border-bottom: 10px solid;
+  border-width: 1px;
+}
+
+.second-container a {
+  display: block;
+  width: 100%;
+  margin-top: 50px;
+  margin-bottom: 150px;
+
+  font-family: "Inter", sans-serif;
+  text-decoration: none;
+  font-size: 20px;
+  color: white  ;
+}
+
+
+.second-container article .content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-height: 180px;
+  margin: 0;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+  .second-container {
+    grid-template-columns: 1fr;
+  }
+
+  .second-container h2 {
+    width: 100%;
+    font-size: 48px;
+  }
 }
