@@ -6,4 +6,12 @@ router.get('/', function(req, res, next) {
   res.render('index'); 
 });
 
+router.get('/login', function(req, res, next) {
+  res.render('login');
+});
+
+router.post('/login', function(req, res, next) {
+  res.redirect('/');
+});
+
 module.exports = router;
