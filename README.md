@@ -63,7 +63,7 @@ worldHistory -> Permet de voir l'historique de tous les liens créer
 ## Commande d'installation : 
 
 [**NodeJs est requis.**](https://nodejs.org/en/download)
-* *Version du projet : v24.21.0 * *
+**Version du projet : v24.21.0**
 
 > [Doc express](https://expressjs.com/en/5x/starter/basic-routing/)
 
