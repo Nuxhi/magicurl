@@ -29,9 +29,12 @@
 
       <div class="action">
         
-        <div class="input">
-          <input type="text" placeholder="Collez votre lien ici">  <button class="short-btn">Raccourcir</button>
-        </div>
+        <form action="/shorturl" method="POST">
+          <div class="input">
+            <input type="url" name="url" placeholder="Collez votre lien ici" required>
+            <button type="submit" class="short-btn">Raccourcir</button>
+          </div>
+        </form>
 
         <article>
           <ul class="list">
