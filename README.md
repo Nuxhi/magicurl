@@ -71,6 +71,16 @@ worldHistory -> Permet de voir l'historique de tous les liens créer
 npm install
 ```
 
+
 ```
 set DEBUG=myapp:* & npm start
+```
+
+pour lancer en prod
+```
+npm start
+```
+sinon 
+```
+npm run dev
 ```
