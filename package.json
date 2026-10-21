@@ -4,11 +4,8 @@
   "private": true,
   "scripts": {
     "start": "node ./bin/www",
-<<<<<<< HEAD
-    "dev": "concurrently \"nodemon ./bin/www\" \"browser-sync start --proxy http://localhost:3000 --files \\\"public/stylesheets/**/*.css,views/**/*.ejs\\\" --port 3001\""
-=======
+    "dev": "concurrently \"nodemon ./bin/www\" \"browser-sync start --proxy http://localhost:3000 --files \\\"public/stylesheets/**/*.css,views/**/*.ejs\\\" --port 3001\"",
     "database": "node ./bd/database.js"
->>>>>>> main
   },
   "dependencies": {
     "cookie-parser": "~1.4.4",
@@ -17,17 +14,14 @@
     "express": "^4.22.3",
     "http-errors": "~1.6.3",
     "jade": "^0.29.0",
-<<<<<<< HEAD
     "morgan": "^1.12.1"
   },
   "devDependencies": {
     "browser-sync": "^3.0.4",
     "concurrently": "^10.0.6",
-    "nodemon": "^3.1.14"
-=======
+    "nodemon": "^3.1.14",
     "morgan": "^1.12.1",
     "sqlite": "^5.1.1",
     "sqlite3": "^6.0.1"
->>>>>>> main
   }
 }
