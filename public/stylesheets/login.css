@@ -136,3 +136,33 @@ font-family: "Inter", sans-serif;
     color: grey;
 }
 
+
+@media screen and (max-width: 768px) {
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .right {
+        order: 1;
+        float: none;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .left {
+        order: 2;
+        float: none;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .right section {
+        width: 100%;
+    }
+
+    .right form {
+        padding: 30px;
+        width: 70%;
+    }
+}
