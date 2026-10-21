@@ -28,8 +28,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 //Ici on déclare les route que l'on veux utilisé, les routes déclarer ici doivent exister dans 
 //le dossier routes, sinon il y aura une erreur 404
 app.use('/', indexRouter);
+
 app.use('/users', usersRouter);
 app.use('/', linksRouter);
+
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
