@@ -29,7 +29,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 //le dossier routes, sinon il y aura une erreur 404
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-app.use('/shorturl', linksRouter);
+app.use('/', linksRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

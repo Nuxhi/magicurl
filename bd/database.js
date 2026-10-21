@@ -2,7 +2,7 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
 
-const dbPath = path.resolve(__dirname, '../../magicurl.db');
+const dbPath = path.resolve(__dirname, 'magicurl.sqlite');
 const db = new sqlite3.Database(dbPath);
 
 //Création de la bd, si vous rajoutez des tables utilisé serelize pour que les tables soient créées dans le bon ordre

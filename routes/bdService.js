@@ -3,14 +3,28 @@ const db = require('../bd/database');
 //exports = public donc utilisable dans d'autres fichiers
 
 exports.checkCode = (short_code, callback) => {
-    db.get("SELECT 1 FROM links WHERE short_code = ?", [short_code], (err, rows) => {
-        callback(err, !rows);
+    db.get("SELECT short_code FROM links WHERE short_code = ?", 
+        [short_code], (err, rows) => 
+            {
+                callback(err, !rows);
+            }
+        );
+};
+
+exports.addUrl = function(url, short_code, callback) {
+    const query = "INSERT INTO links (url, short_code) VALUES (?, ?)";
+
+    db.run(query, [url, short_code], function(err) {
+        callback(err, this);
     });
 };
 
-exports.addUrl = function(url, short_code) {
-    const stmt = db.prepare("INSERT INTO links (url, short_code) VALUES (?, ?)");
-    stmt.run(url, short_code);
-    stmt.finalize();
-}
 
+exports.getShort = function(short_code, callback) {
+    db.get("SELECT url FROM links WHERE short_code = ?", 
+    [short_code], (err, rows) => 
+        {
+            callback(err, rows);
+        }
+    );
+};
