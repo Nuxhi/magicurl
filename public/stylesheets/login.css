@@ -19,7 +19,7 @@ font-family: "Inter", sans-serif;
 }
 
 .right {
-    background-color: #f0f0f0;
+    background-color: var(--background);
     width: 50%;
     height: 100vh;
     float: right;
@@ -32,21 +32,35 @@ font-family: "Inter", sans-serif;
     display: flex;
     flex-direction: column;
     padding: 50px;
-    background-color: red;
+
+    width: 70%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 15%;
 }
 
 .right form h2 {
     font-style: italic;
     font-family: "Baskervville", serif;
+    margin-bottom: 15px;
+
 }  
 
+.right form h1 {
+    font-size: 4em;
+}  
 
 .right form h3, h1 {
     font-family: "Inter", sans-serif;
+    margin-bottom: 25px;
 }  
 
-.right form input {
+.right form h2, h3{
+    color: grey;
+}  
 
+
+.right form input {
   width: 100%;
   border: 1px solid gray;
   border-radius: 20px;
@@ -54,5 +68,71 @@ font-family: "Inter", sans-serif;
   background: white;
   padding: 20px 10px;
   outline: none;
+  margin-bottom: 30px;
+}
+
+.right form label, .passchamp {
+    margin-bottom: 8px;
+    margin-left: 5px;
+    font-family: "Inter", sans-serif;
+}
+
+.right form .forgotpass {
+    color: rgb(1, 81, 255);
+    text-decoration: none;
+    float: right;
+}
+
+
+.btn-login {
+    outline: none;
+    background-color: var(--btn-color);
+    padding: var(--btn-padding);
+    color: var(--btn-text-color);
+    border-radius: var(--btn-border-radius);
+    border: 1px solid black;
+    transition: 0.2s ease-out;
+}
+
+.btn-login:hover {
+    transition: 0.2s ease-in;
+    cursor: pointer;
+    background-color: var(--btn-hover);
+}
+
+
+.left section {
+
+    margin: auto;
+    margin-top: 25%;
+    width: 60%;
+}
+
+.left section h2 {
+    color: var(--background);
+    font-style: italic;
+    font-family: "Baskervville", serif;
+    margin-bottom: 1em;
+    font-size: 4em;
+}
+
+.left section h1 {
+    margin-bottom: 1.5em;
+    font-size: 3em;
+    color: gray;
+}
+
+.histoire {
+    color: var(--background);
+    font-style: italic;
+    font-family: "Baskervville", serif;
+}
+
+
+.left section p  {
+    margin-bottom: 1.5em;
+    font-size: 1.5em;
+    font-family: "Inter", sans-serif;
+    color: grey;
 }
 
