@@ -2,7 +2,13 @@ var express = require('express');
 var router = express.Router();
 
 //proviens de bdService.js, permet d'utiliser les fonctions getAllLinks et addUrl
-const { checkCode, addUrl, getShort } = require('./bdService');
+const { checkCode, addUrl, getShort, incrementClicks, getLinksByUser, getAllLinks } = require('./bdService');
+const requireAuth = require('../middleware/requireAuth');
+
+// Pseudo public : partie avant le @ (on n'expose pas l'email complet)
+function displayName(email) {
+    return email ? email.split('@')[0] : 'Anonyme';
+}
 
 
 function makecode() {
@@ -18,7 +24,7 @@ function makecode() {
     return code;
 }
 
-function createUrl(url, res) {
+function createUrl(url, userId, res) {
     const shortCode = makecode();
 
     checkCode(shortCode, (err, isAvailable) => {
@@ -30,10 +36,10 @@ function createUrl(url, res) {
         }
 
         if (!isAvailable) {
-            return createUrl(url, res);
+            return createUrl(url, userId, res);
         }
 
-        addUrl(url, shortCode, (err) => {
+        addUrl(url, shortCode, userId, (err) => {
             if (err) {
                 console.error('Erreur lors de l’ajout en base :', err);
                 return res.status(500).json({
@@ -60,7 +66,29 @@ router.post('/shorturl', (req, res) => {
         });
     }
 
-    createUrl(url, res);
+    try {
+        const u = new URL(url);
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error();
+    } catch (e) {
+        return res.status(400).json({ error: 'URL invalide (http/https uniquement)' });
+    }
+
+    createUrl(url, req.session.user ? req.session.user.id : null, res);
+});
+
+router.get('/activity', requireAuth, (req, res, next) => {
+    getLinksByUser(req.session.user.id, (err, links) => {
+        if (err) return next(err);
+        res.render('activity', { links, baseUrl: `${req.protocol}://${req.get('host')}` });
+    });
+});
+
+router.get('/world', (req, res, next) => {
+    getAllLinks((err, rows) => {
+        if (err) return next(err);
+        const links = rows.map(r => ({ ...r, author: displayName(r.email) }));
+        res.render('world', { links, baseUrl: `${req.protocol}://${req.get('host')}` });
+    });
 });
 
 router.get('/re/:code', (req, res) => {
@@ -80,7 +108,7 @@ router.get('/re/:code', (req, res) => {
             });
         }
 
-        res.redirect(link.url);
+        incrementClicks(code, () => res.redirect(link.url));
     });
 });
 

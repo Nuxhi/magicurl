@@ -12,8 +12,8 @@
 }
 
 .nav ul {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* colonnes latérales égales => centre vraiment centré */
     width: 100%;
     margin: 0px;
     padding: 0px;
@@ -27,6 +27,10 @@
   gap: 10px; /* Espace entre les éléments dans left/right */
 }
 
+.nav .right {
+  justify-self: end;
+}
+
 .nav .center {
     margin: 0 auto;
     background-color: white;
@@ -34,7 +38,6 @@
     border-radius: 25px;
     border: 1px solid black;
     display: flex;
-    /*Pourquoi il n'est pas centré ?*/
 }
 
 .nav .center a {
@@ -62,7 +65,23 @@
     border-radius: var(--btn-border-radius);
 }
 
+.nav button.register-btn {
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.nav .register-btn:hover {
+    background-color: var(--btn-hover);
+}
+
 @media (max-width: 1300px) {
+    .nav ul {
+        display: flex;
+        justify-content: space-between;
+    }
+
     .nav .center {     /* ⭐ Sélecteur identique à celui du CSS principal */
         display: none;
     }

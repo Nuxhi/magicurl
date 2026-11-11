@@ -1,0 +1,28 @@
+<% if (!links.length) { %>
+  <p class="empty"><%= emptyText %></p>
+<% } else { %>
+<div class="table-wrap">
+  <table class="links-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <% if (showAuthor) { %><th>Utilisateur</th><% } %>
+        <th>Lien d'origine</th>
+        <th>Lien réduit</th>
+        <th>Clics</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% links.forEach(l => { %>
+      <tr>
+        <td><%= l.id %></td>
+        <% if (showAuthor) { %><td><%= l.author %></td><% } %>
+        <td class="orig" title="<%= l.url %>"><%= l.url %></td>
+        <td><a href="/re/<%= l.short_code %>" target="_blank" rel="noopener"><%= baseUrl %>/re/<%= l.short_code %></a></td>
+        <td><%= l.clicks %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>

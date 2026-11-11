@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <link rel="stylesheet" href="/stylesheets/navbar.css">
+  <link rel="stylesheet" href="/stylesheets/root.css">
+  <link rel="stylesheet" href="/stylesheets/links.css">
+  <title>Le monde des liens - Magic url</title>
+</head>
+<body>
+  <%- include('layouts/navbar') %>
+  <main class="links-page">
+    <h1>Le monde des liens</h1>
+    <p class="subtitle">Tous les liens créés par la communauté.</p>
+    <%- include('layouts/links-table', { emptyText: "Aucun lien pour le moment.", showAuthor: true }) %>
+  </main>
+</body>
+</html>

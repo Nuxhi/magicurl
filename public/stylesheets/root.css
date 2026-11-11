@@ -28,3 +28,11 @@
 ;
 
 }
+.form-error {
+  color: #b00020;
+  background: #fdecea;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-size: 0.9rem;
+}

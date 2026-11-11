@@ -26,8 +26,9 @@
                 <h1>Connexion</h1>
                 <h3>Accédez à vos liens et à toutes vos données.</h3>
                 
+                <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
                 <label for="">Adresse email</label>
-                <input type="text" name="username" placeholder="Toi@exemple.fr" required>
+                <input type="email" name="username" value="<%= email %>" placeholder="Toi@exemple.fr" required>
 
                 <div class="passchamp"> <label for="">Mot de passe</label> <a class="forgotpass" href="#">J'ai perdu mon mot de passe <span class="looser"> (looser) </span></a></div>
                 <input type="password" name="password" placeholder="Mot de passe" required>

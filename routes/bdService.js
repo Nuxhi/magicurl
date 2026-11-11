@@ -11,10 +11,10 @@ exports.checkCode = (short_code, callback) => {
         );
 };
 
-exports.addUrl = function(url, short_code, callback) {
-    const query = "INSERT INTO links (url, short_code) VALUES (?, ?)";
+exports.addUrl = function(url, short_code, userId, callback) {
+    const query = "INSERT INTO links (url, short_code, user_id) VALUES (?, ?, ?)";
 
-    db.run(query, [url, short_code], function(err) {
+    db.run(query, [url, short_code, userId], function(err) {
         callback(err, this);
     });
 };
@@ -27,4 +27,33 @@ exports.getShort = function(short_code, callback) {
             callback(err, rows);
         }
     );
+};
+
+
+exports.createUser = function(email, passwordHash, callback) {
+    db.run("INSERT INTO users (email, password_hash) VALUES (?, ?)",
+        [email, passwordHash], function(err) {
+            callback(err, this && this.lastID);
+        });
+};
+
+exports.getUserByEmail = function(email, callback) {
+    db.get("SELECT id, email, password_hash FROM users WHERE email = ?",
+        [email], callback);
+};
+
+exports.incrementClicks = function(short_code, callback) {
+    db.run("UPDATE links SET clicks = clicks + 1 WHERE short_code = ?",
+        [short_code], callback);
+};
+
+exports.getLinksByUser = function(userId, callback) {
+    db.all("SELECT id, url, short_code, clicks, created_at FROM links WHERE user_id = ? ORDER BY id DESC",
+        [userId], callback);
+};
+
+exports.getAllLinks = function(callback) {
+    db.all(`SELECT l.id, l.url, l.short_code, l.clicks, l.created_at, u.email
+            FROM links l LEFT JOIN users u ON u.id = l.user_id
+            ORDER BY l.id DESC LIMIT 200`, callback);
 };

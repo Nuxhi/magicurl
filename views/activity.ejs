@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <link rel="stylesheet" href="/stylesheets/navbar.css">
+  <link rel="stylesheet" href="/stylesheets/root.css">
+  <link rel="stylesheet" href="/stylesheets/links.css">
+  <title>Mon activité - Magic url</title>
+</head>
+<body>
+  <%- include('layouts/navbar') %>
+  <main class="links-page">
+    <h1>Mon activité</h1>
+    <p class="subtitle">Les liens que vous avez créés et leurs clics.</p>
+    <%- include('layouts/links-table', { emptyText: "Vous n'avez encore créé aucun lien.", showAuthor: false }) %>
+  </main>
+</body>
+</html>

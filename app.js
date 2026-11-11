@@ -3,6 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var session = require('express-session');
 
 
 
@@ -23,6 +24,20 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Sessions (store en mémoire : à remplacer en production)
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'dev-secret-a-changer',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, sameSite: 'lax', maxAge: 7 * 24 * 60 * 60 * 1000 }
+}));
+
+// Rend l'utilisateur connecté disponible dans toutes les vues EJS
+app.use(function(req, res, next) {
+  res.locals.user = req.session.user || null;
+  next();
+});
 
 
 //Ici on déclare les route que l'on veux utilisé, les routes déclarer ici doivent exister dans 

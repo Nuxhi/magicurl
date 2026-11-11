@@ -8,13 +8,20 @@
 
         <li class="center">
             <a href="/">Acceuil</a>
-            <a href="/">Le monde des liens</a>
-            <a href="/">Activité</a>
+            <a href="/world">Le monde des liens</a>
+            <a href="/activity">Activité</a>
         </li>
 
         <li class="right">
-            <a href="/login">Connexion</a>
-            <a class="register-btn" href="/register"> Créer un compte</a>
+            <% if (user) { %>
+                <span><%= user.email %></span>
+                <form action="/logout" method="POST" style="display:inline">
+                    <button type="submit" class="register-btn">Déconnexion</button>
+                </form>
+            <% } else { %>
+                <a href="/login">Connexion</a>
+                <a class="register-btn" href="/register"> Créer un compte</a>
+            <% } %>
         </li>
 
     </ul>
