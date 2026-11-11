@@ -2,7 +2,8 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
 
-const dbPath = path.resolve(__dirname, 'magicurl.sqlite');
+// DB_PATH permet d'utiliser une base isolée (ex: ':memory:' pour les tests)
+const dbPath = process.env.DB_PATH || path.resolve(__dirname, 'magicurl.sqlite');
 const db = new sqlite3.Database(dbPath);
 
 //Création de la bd, si vous rajoutez des tables utilisé serelize pour que les tables soient créées dans le bon ordre
