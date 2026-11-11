@@ -5,7 +5,9 @@
   "scripts": {
     "start": "node ./bin/www",
     "dev": "concurrently \"nodemon ./bin/www\" \"browser-sync start --proxy http://localhost:3000 --files \\\"public/stylesheets/**/*.css,views/**/*.ejs\\\" --port 3001\"",
-    "database": "node ./bd/database.js"
+    "database": "node ./bd/database.js",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -16,13 +18,30 @@
     "express-session": "^1.19.0",
     "http-errors": "~1.6.3",
     "jade": "^0.29.0",
-    "morgan": "^1.12.1",
     "sqlite": "^5.1.1",
     "sqlite3": "^6.0.1"
   },
   "devDependencies": {
     "browser-sync": "^3.0.4",
     "concurrently": "^10.0.6",
-    "nodemon": "^3.1.14"
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": [
+      "<rootDir>/tests/setup.js"
+    ],
+    "testMatch": [
+      "<rootDir>/tests/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "app.js",
+      "routes/**/*.js",
+      "middleware/**/*.js",
+      "bd/database.js"
+    ],
+    "coverageDirectory": "coverage"
   }
 }
