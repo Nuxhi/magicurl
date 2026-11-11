@@ -8,6 +8,7 @@ on:                               # QUAND
 
 jobs:
   test:
+    name: tests unitaires et couverture du code
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,8 +16,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          
+      
+      - run: echo "- ${{ github.event_name }} - npm ci (package-lock.json)"
       - run: npm ci
+
+      - run: echo "- ${{ github.event_name }} - couverture du code"
       - run: npm run test:coverage
+
+      - run: echo "- ${{ github.event_name }} - npm test unitaire"
       - run: npm run test
 
   build:
