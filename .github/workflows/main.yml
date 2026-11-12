@@ -17,17 +17,17 @@ jobs:
           node-version: 24
           cache: npm
           
+      - name: npm ci
+        run: echo "- ${{ github.event_name }} (package-lock.json)" | npm ci
+
+      - name: npm run test:coverage
+        run: echo "- ${{ github.event_name }} - " | npm run test:coverage
+
+      - name: npm run test
+        run: echo "- ${{ github.event_name }} - " | npm run test
       
-      - run: echo "- ${{ github.event_name }} - npm ci (package-lock.json)"
-      - run: npm ci
-
-      - run: echo "- ${{ github.event_name }} - couverture du code"
-      - run: npm run test:coverage
-
-      - run: echo "- ${{ github.event_name }} - npm test unitaire"
-      - run: npm run test
-
   build:
+    name: build en cours
     runs-on: ubuntu-latest
     needs: test
     steps:
