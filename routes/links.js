@@ -1,4 +1,5 @@
 var express = require('express');
+const { isIP } = require('node:net');
 var router = express.Router();
 
 //proviens de bdService.js, permet d'utiliser les fonctions getAllLinks et addUrl
@@ -59,18 +60,33 @@ function createUrl(url, userId, res) {
 router.post('/shorturl', (req, res) => {
     const { url } = req.body;
 
-    console.log("ok création")
-    if (!url) {
+    if (typeof url !== 'string' || !url.trim()) {
         return res.status(400).json({
             error: 'L’URL est obligatoire'
         });
     }
 
+    let parsedUrl;
     try {
-        const u = new URL(url);
-        if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error();
-    } catch (e) {
-        return res.status(400).json({ error: 'URL invalide (http/https uniquement)' });
+        parsedUrl = new URL(url);
+    } catch {
+        return res.status(400).json({ error: 'Le format de l’URL est invalide.' });
+    }
+
+    if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+        return res.status(400).json({ error: 'Le lien doit commencer par http:// ou https://.' });
+    }
+
+    const hostname = parsedUrl.hostname.replace(/^\[|\]$/g, '');
+    const isValidHostname = isIP(hostname) !== 0 || (
+        hostname.length <= 253 &&
+        hostname.replace(/\.$/, '').split('.').every((label) =>
+            label.length <= 63 && /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(label)
+        )
+    );
+
+    if (!isValidHostname) {
+        return res.status(400).json({ error: 'Le nom de domaine de l’URL est invalide.' });
     }
 
     createUrl(url, req.session.user ? req.session.user.id : null, res);
