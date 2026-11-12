@@ -6,7 +6,8 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="stylesheet" href="/stylesheets/login.css">
     <link rel="stylesheet" href="/stylesheets/root.css">
-    <title>login</title>
+    <link rel="stylesheet" href="/stylesheets/register-login.css">
+    <title>Connexion</title>
 </head>
 <body>
 
@@ -15,7 +16,7 @@
         <section>
             <h2> VOTRE ESPACE, <br>VOS DONNÉES</h2>
             <h1>Chaque clic raconte <br>une <span class="histoire"> histoire </span> </h1>
-            <p>Conntctez-vous pour accéder à votre espace afin de comprendre ou voyagent vos liens</p>
+            <p>Connectez-vous pour accéder à votre espace afin de comprendre où voyagent vos liens</p>
         </section>
     </div>
     
@@ -29,13 +30,12 @@
                 <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
                 <label for="">Adresse email</label>
                 <input type="email" name="username" value="<%= email %>" placeholder="Toi@exemple.fr" required>
-
-                <div class="passchamp"> <label for="">Mot de passe</label> <a class="forgotpass" href="#">J'ai perdu mon mot de passe <span class="looser"> (looser) </span></a></div>
+                
+                <label for="">Mot de pass</label>
                 <input type="password" name="password" placeholder="Mot de passe" required>
                 <button class="btn-login" type="submit">Se connecter</button>
 
-                <a class="forgotpass-2" href="/register"> Je veux créer mon compte</a>
-                <a class="forgotpass-2" href="#">J'ai perdu mon mot de passe <span class="looser"> (looser) </span></a>
+                <button class="btn-alter" type="button" onclick="window.location.href='/register'"> Je veux créer mon compte</button>
 
             </form>
         </section>

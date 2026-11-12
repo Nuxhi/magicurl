@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/x-icon" href="static/images/logo.png">
     <link rel="stylesheet" href="/stylesheets/register.css">
     <link rel="stylesheet" href="/stylesheets/root.css">
-    <title>Register</title>
+    <link rel="stylesheet" href="/stylesheets/register-login.css">
+
+    <title>Inscription</title>
 </head>
 <body>
 
@@ -28,7 +30,7 @@
                 <input type="password" name="confirm_password" placeholder="Confirmer le mot de passe" required>
             
                 <button class="btn-register" type="submit">Créer mon compte</button>
-                <a class="forgotpass-2" href="/login"> Je veux me connecter</a>
+                <button class="btn-alter" type="button" onclick="window.location.href='/login'"> Je veux me connecter</button>
             </form>
         </section>
     </div>

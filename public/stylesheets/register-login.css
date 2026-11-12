@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/*
+font-family: "Baskervville", serif;
+font-family: "Inter", sans-serif;
+
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+.btn-alter {
+    outline: none;
+    background-color: grey;
+    padding: var(--btn-padding);
+    border-radius: var(--btn-border-radius);
+    color: var(--btn-text-color);
+    border: 1px solid gray;
+    transition: 0.2s ease-out;
+    margin-top: 8px;
+}
+
+.btn-alter:hover {
+    transition: 0.2s ease-in;
+    cursor: pointer;
+    background-color: var(--btn-hover);
+}
+
+
+
+
+
+@media screen and (max-width: 768px) {
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .right {
+        order: 1;
+        float: none;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .left {
+        order: 2;
+        float: none;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .right section {
+        width: 100%;
+    }
+
+    .right form {
+        padding: 30px;
+        width: 70%;
+    }
+}
