@@ -30,6 +30,7 @@ a {
 
 section {
   margin: 100px auto;
+  margin-bottom: 0;
   width: 70%;
 }
 
@@ -163,7 +164,7 @@ Bouton raccourcir le lien
   flex-wrap: wrap;
   width: 100%;
   gap: 2em;
-  margin: 10px 0 250px 0;
+  margin: 10px 0 25px 0;
 
   align-items: center;
   justify-content: center;
@@ -307,4 +308,75 @@ Bouton raccourcir le lien
     width: 100%;
     font-size: 48px;
   }
+}
+
+@media screen and (max-width: 1200px) {
+  section {
+    margin: 70px auto;
+    margin-bottom: 0px;
+  }
+
+  .title{
+    font-size: 60px;
+    margin-bottom: 0.7em;
+  }
+
+  .main-container p {
+    font-size: 17px;
+  }
+
+
+  .italique {
+    font-size: 55px;
+    margin-top: -40px;
+  }
+
+}
+
+
+@media screen and (max-width: 600px) {
+  section {
+    margin: 70px auto;
+    width: 90%;
+    margin-bottom:0px;
+  }
+
+  .title{
+    font-size: 50px;
+    margin-bottom: 1em;
+  }
+
+  .main-container p {
+    font-size: 17px;
+  }
+
+  .italique {
+    font-size: 40px;
+    margin-top: -40px;
+    margin-bottom :0.8em
+  }
+
+  .action .input{
+    margin-top: 50px
+  }
+
+  .second-container h2{
+    font-size: 40px;
+    margin-bottom: 50px;
+  }
+
+  .second-container article {
+    margin-top: 0px;
+    border-bottom: 0px;
+  }
+
+  .second-container article .green {
+    border-bottom: 1px solid white;
+  }
+
+  .second-container article .content {
+      min-height: 130px;
+  }
+  
+
 }
