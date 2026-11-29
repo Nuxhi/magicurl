@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
     <link rel="stylesheet" href="/stylesheets/login.css">
     <link rel="stylesheet" href="/stylesheets/root.css">
     <link rel="stylesheet" href="/stylesheets/register-login.css">
@@ -11,34 +11,32 @@
 </head>
 <body>
 
-    <div class="left">
-        
-        <section>
-            <h2> VOTRE ESPACE, <br>VOS DONNÉES</h2>
-            <h1>Chaque clic raconte <br>une <span class="histoire"> histoire </span> </h1>
-            <p>Connectez-vous pour accéder à votre espace afin de comprendre où voyagent vos liens</p>
-        </section>
-    </div>
-    
-    <div class="right">
-        <section>
-            <form action="/login" method="POST">
+    <main class="login-page">
+        <aside class="login-intro">
+            <div class="login-intro-content">
+                <h2>VOTRE ESPACE,<br>VOS DONNÉES</h2>
+                <h1>Chaque clic raconte<br>une <span class="histoire">histoire</span></h1>
+                <p>Connectez-vous pour accéder à votre espace et comprendre où voyagent vos liens.</p>
+            </div>
+        </aside>
+
+        <section class="login-panel">
+            <form class="auth-form login-form" action="/login" method="POST">
                 <h2>Heureux de vous revoir</h2>
                 <h1>Connexion</h1>
                 <h3>Accédez à vos liens et à toutes vos données.</h3>
                 
                 <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
-                <label for="">Adresse email</label>
-                <input type="email" name="username" value="<%= email %>" placeholder="Toi@exemple.fr" required>
+                <label for="login-email">Adresse email</label>
+                <input id="login-email" type="email" name="username" value="<%= email %>" placeholder="toi@exemple.fr" autocomplete="email" required>
                 
-                <label for="">Mot de pass</label>
-                <input type="password" name="password" placeholder="Mot de passe" required>
-                <button class="btn-login" type="submit">Se connecter</button>
+                <label for="login-password">Mot de passe</label>
+                <input id="login-password" type="password" name="password" placeholder="Mot de passe" autocomplete="current-password" required>
+                <button class="auth-submit" type="submit">Se connecter</button>
 
-                <button class="btn-alter" type="button" onclick="window.location.href='/register'"> Je veux créer mon compte</button>
-
+                <a class="auth-switch" href="/register">Créer un compte</a>
             </form>
         </section>
-    </div>
+    </main>
 </body>
 </html>

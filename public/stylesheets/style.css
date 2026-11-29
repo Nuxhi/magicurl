@@ -11,6 +11,12 @@ a {
   color: #00B7FF;
 }
 
+
+i {
+margin-left: 130px;
+}
+
+
 .title {
   font-family: "Inter", sans-serif;
   color: rgb(0, 0, 0);
@@ -229,16 +235,31 @@ Bouton raccourcir le lien
 .second-container article:has(.red:hover) {
   border-top-color: red;
   border-bottom-color: red;
+
+  i {
+    transition: color 0.3s ease;
+    color: red;
+  }
 }
 
 .second-container article:has(.orange:hover) {
   border-top-color: orange;
   border-bottom-color: orange;
+
+    i {
+    transition: color 0.3s ease;
+    color: orange;
+  }
 }
 
 .second-container article:has(.green:hover) {
   border-top-color: green;
   border-bottom-color: green;
+
+    i {
+    transition: color 0.3s ease;
+    color: green;
+  }
 }
 
 .second-container a {
