@@ -1,37 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/static/images/logo.png">
     <link rel="stylesheet" href="/stylesheets/register.css">
     <link rel="stylesheet" href="/stylesheets/root.css">
-    <title>Register</title>
+    <link rel="stylesheet" href="/stylesheets/register-login.css">
+
+    <title>Inscription</title>
 </head>
 <body>
 
-    <div class="main">
-        <section>
-            <form action="/register" method="POST">
+    <main class="register-page">
+        <section class="register-panel">
+            <form class="auth-form" action="/register" method="POST">
                 <h2>Créer un compte</h2>
                 <h1>Inscription</h1>
                 <h3>Accédez à vos liens et à toutes vos données.</h3>
                 
                 <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
-                <label for="">Adresse email</label>
-                <input type="email" name="username" value="<%= email %>" placeholder="Toi@exemple.fr" required>
+                <label for="register-email">Adresse email</label>
+                <input id="register-email" type="email" name="username" value="<%= email %>" placeholder="toi@exemple.fr" autocomplete="email" required>
     
-                <div class="passchamp"> <label for="">Mot de passe</label> </div>
-                <input type="password" name="password" placeholder="Mot de passe (8 caractères min.)" minlength="8" required>
+                <label for="register-password">Mot de passe</label>
+                <input id="register-password" type="password" name="password" placeholder="Mot de passe (8 caractères min.)" minlength="8" autocomplete="new-password" required>
 
-                <div class="passchamp"> <label for="">Confirmer le mot de passe</label> </div>
-                <input type="password" name="confirm_password" placeholder="Confirmer le mot de passe" required>
+                <label for="register-confirm-password">Confirmer le mot de passe</label>
+                <input id="register-confirm-password" type="password" name="confirm_password" placeholder="Confirmer le mot de passe" minlength="8" autocomplete="new-password" required>
             
-                <button class="btn-register" type="submit">Créer mon compte</button>
-                <a class="forgotpass-2" href="/login"> Je veux me connecter</a>
+                <button class="auth-submit" type="submit">Créer mon compte</button>
+                <a class="auth-switch" href="/login">J’ai déjà un compte</a>
             </form>
         </section>
-    </div>
+    </main>
     
 </body>
 </html>
