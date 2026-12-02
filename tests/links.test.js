@@ -69,6 +69,26 @@ describe('/activity', () => {
     const c = await loggedAgent('empty@test.fr');
     expect((await c.get('/activity')).text).toContain('aucun lien');
   });
+
+  test('affiche 15 liens par page et permet de naviguer', async () => {
+    const agent = await loggedAgent('activity-pagination@test.fr');
+    for (let i = 1; i <= 16; i++) {
+      await shorten(agent, `https://example.com/activity-page-${i}`);
+    }
+
+    const firstPage = await agent.get('/activity');
+    expect((firstPage.text.match(/<tr>/g) || [])).toHaveLength(16);
+    expect(firstPage.text).toContain('activity-page-16');
+    expect(firstPage.text).not.toContain('activity-page-1</td>');
+    expect(firstPage.text).toMatch(/Page 1 sur \d+/);
+    expect(firstPage.text).toContain('href="/activity?page=2"');
+
+    const secondPage = await agent.get('/activity?page=2');
+    expect((secondPage.text.match(/<tr>/g) || [])).toHaveLength(2);
+    expect(secondPage.text).toContain('activity-page-1');
+    expect(secondPage.text).not.toContain('activity-page-2</td>');
+    expect(secondPage.text).toMatch(/Page 2 sur \d+/);
+  });
 });
 
 describe('/world', () => {
@@ -85,6 +105,29 @@ describe('/world', () => {
   test('lien anonyme -> "Anonyme"', async () => {
     await shorten(request(app), 'https://example.com/anon-world');
     expect((await request(app).get('/world')).text).toContain('Anonyme');
+  });
+
+  // Test de pagination 
+  test('affiche 15 liens par page et permet de naviguer', async () => {
+    const agent = request(app);
+    for (let i = 1; i <= 16; i++) {
+      await shorten(agent, `https://example.com/world-page-${i}`);
+    }
+
+    const firstPage = await agent.get('/world');
+    expect((firstPage.text.match(/<tr>/g) || [])).toHaveLength(16);
+    expect(firstPage.text).toContain('world-page-16');
+    expect(firstPage.text).not.toContain('world-page-1</td>');
+    expect(firstPage.text).toMatch(/Page 1 sur \d+/);
+    expect(firstPage.text).toContain('href="/world?page=2"');
+
+    const secondPage = await agent.get('/world?page=2');
+    const secondPageRows = (secondPage.text.match(/<tr>/g) || []).length;
+    expect(secondPageRows).toBeGreaterThan(1);
+    expect(secondPageRows).toBeLessThanOrEqual(16);
+    expect(secondPage.text).toContain('world-page-1');
+    expect(secondPage.text).not.toContain('world-page-2</td>');
+    expect(secondPage.text).toMatch(/Page 2 sur \d+/);
   });
 
   test('échappe le HTML dans les URLs', async () => {

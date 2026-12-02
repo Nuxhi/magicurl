@@ -3,8 +3,19 @@ const { isIP } = require('node:net');
 var router = express.Router();
 
 //proviens de bdService.js, permet d'utiliser les fonctions getAllLinks et addUrl
-const { checkCode, addUrl, getShort, incrementClicks, getLinksByUser, getAllLinks } = require('./bdService');
+const {
+    checkCode,
+    addUrl,
+    getShort,
+    incrementClicks,
+    getLinksByUser,
+    countLinksByUser,
+    getAllLinks,
+    countAllLinks
+} = require('./bdService');
 const requireAuth = require('../middleware/requireAuth');
+
+const LINKS_PER_PAGE = 15;
 
 // Pseudo public : partie avant le @ (on n'expose pas l'email complet)
 function displayName(email) {
@@ -93,17 +104,48 @@ router.post('/shorturl', (req, res) => {
 });
 
 router.get('/activity', requireAuth, (req, res, next) => {
-    getLinksByUser(req.session.user.id, (err, links) => {
+    const requestedPage = typeof req.query.page === 'string' && /^[1-9]\d*$/.test(req.query.page)
+        ? Number(req.query.page)
+        : 1;
+    const userId = req.session.user.id;
+
+    countLinksByUser(userId, (err, result) => {
         if (err) return next(err);
-        res.render('activity', { links, baseUrl: `${req.protocol}://${req.get('host')}` });
+        const totalPages = Math.max(1, Math.ceil(result.total / LINKS_PER_PAGE));
+        const page = Math.min(requestedPage, totalPages);
+
+        getLinksByUser(userId, LINKS_PER_PAGE, (page - 1) * LINKS_PER_PAGE, (err, links) => {
+            if (err) return next(err);
+            res.render('activity', {
+                links,
+                page,
+                totalPages,
+                baseUrl: `${req.protocol}://${req.get('host')}`
+            });
+        });
     });
 });
 
 router.get('/world', (req, res, next) => {
-    getAllLinks((err, rows) => {
+    const requestedPage = typeof req.query.page === 'string' && /^[1-9]\d*$/.test(req.query.page)
+        ? Number(req.query.page)
+        : 1;
+
+    countAllLinks((err, result) => {
         if (err) return next(err);
-        const links = rows.map(r => ({ ...r, author: displayName(r.email) }));
-        res.render('world', { links, baseUrl: `${req.protocol}://${req.get('host')}` });
+        const totalPages = Math.max(1, Math.ceil(result.total / LINKS_PER_PAGE));
+        const page = Math.min(requestedPage, totalPages);
+
+        getAllLinks(LINKS_PER_PAGE, (page - 1) * LINKS_PER_PAGE, (err, rows) => {
+            if (err) return next(err);
+            const links = rows.map(r => ({ ...r, author: displayName(r.email) }));
+            res.render('world', {
+                links,
+                page,
+                totalPages,
+                baseUrl: `${req.protocol}://${req.get('host')}`
+            });
+        });
     });
 });
 

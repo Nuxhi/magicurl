@@ -47,13 +47,22 @@ exports.incrementClicks = function(short_code, callback) {
         [short_code], callback);
 };
 
-exports.getLinksByUser = function(userId, callback) {
-    db.all("SELECT id, url, short_code, clicks, created_at FROM links WHERE user_id = ? ORDER BY id DESC",
-        [userId], callback);
+exports.getLinksByUser = function(userId, limit, offset, callback) {
+    db.all(`SELECT id, url, short_code, clicks, created_at
+            FROM links WHERE user_id = ? ORDER BY id DESC LIMIT ? OFFSET ?`,
+        [userId, limit, offset], callback);
 };
 
-exports.getAllLinks = function(callback) {
+exports.countLinksByUser = function(userId, callback) {
+    db.get("SELECT COUNT(*) AS total FROM links WHERE user_id = ?", [userId], callback);
+};
+
+exports.getAllLinks = function(limit, offset, callback) {
     db.all(`SELECT l.id, l.url, l.short_code, l.clicks, l.created_at, u.email
             FROM links l LEFT JOIN users u ON u.id = l.user_id
-            ORDER BY l.id DESC LIMIT 200`, callback);
+            ORDER BY l.id DESC LIMIT ? OFFSET ?`, [limit, offset], callback);
+};
+
+exports.countAllLinks = function(callback) {
+    db.get("SELECT COUNT(*) AS total FROM links", callback);
 };

@@ -9,4 +9,9 @@
 .links-table tr:last-child td { border-bottom: none; }
 .links-table .orig { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .links-table a { color: inherit; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 24px 0; }
+.pagination-link { display: inline-block; padding: 9px 16px; border: 1px solid #ddd; border-radius: 25px; background: #fff; color: var(--nav-a-color); text-decoration: none; }
+.pagination-link:hover { border-color: var(--btn-hover); background: #f5f5f5; }
+.pagination-link.is-disabled { color: #888; cursor: not-allowed; }
+.pagination-status { color: #555; }
 @media (max-width: 900px) { .links-page { width: 90%; } }
