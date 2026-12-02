@@ -1,168 +1,81 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-
-/*
-font-family: "Baskervville", serif;
-font-family: "Inter", sans-serif;
-*/
-
-* {
-    margin: 0;
-    padding: 0;
-}
-
-.left {
-    background-color: #1a1a1a;
-    width: 50%;
-    height: 100vh;
-    float: left;
-}
-
-.right {
-    background-color: var(--background);
-    width: 50%;
-    height: 100vh;
-    float: right;
-
-    justify-content: center; /* horizontalement */
-    align-items: center;  
-}
-
-.right form {
+.login-page {
     display: flex;
-    flex-direction: column;
-    padding: 50px;
-
-    width: 70%;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 15%;
+    min-height: 100vh;
 }
 
-.right form h2 {
-    font-style: italic;
-    font-family: "Baskervville", serif;
-    margin-bottom: 15px;
-
-}  
-
-.right form h1 {
-    font-size: 4em;
-}  
-
-.right form h3, h1 {
-    font-family: "Inter", sans-serif;
-    margin-bottom: 25px;
-}  
-
-.right form h2, h3{
-    color: grey;
-}  
-
-
-.right form input {
-  width: 100%;
-  border: 1px solid gray;
-  border-radius: 20px;
-
-  background: white;
-  padding: 20px 10px;
-  outline: none;
-  margin-bottom: 30px;
+.login-intro,
+.login-panel {
+    display: flex;
+    width: 50%;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(24px, 6vw, 80px);
 }
 
-.right form label, .passchamp {
-    margin-bottom: 8px;
-    margin-left: 5px;
-    font-family: "Inter", sans-serif;
-}
-
-.right form .forgotpass {
-    color: rgb(1, 81, 255);
-    text-decoration: none;
-    float: right;
-}
-
-
-.btn-login {
-    outline: none;
-    background-color: var(--btn-color);
-    padding: var(--btn-padding);
-    color: var(--btn-text-color);
-    border-radius: var(--btn-border-radius);
-    border: 1px solid black;
-    transition: 0.2s ease-out;
-}
-
-.btn-login:hover {
-    transition: 0.2s ease-in;
-    cursor: pointer;
-    background-color: var(--btn-hover);
-}
-
-
-.left section {
-
-    margin: auto;
-    margin-top: 25%;
-    width: 60%;
-}
-
-.left section h2 {
+.login-intro {
+    background: #1a1a1a;
     color: var(--background);
-    font-style: italic;
-    font-family: "Baskervville", serif;
-    margin-bottom: 1em;
-    font-size: 4em;
 }
 
-.left section h1 {
-    margin-bottom: 1.5em;
-    font-size: 3em;
-    color: gray;
+.login-intro-content {
+    max-width: 520px;
+}
+
+.login-intro h2 {
+    margin: 0 0 28px;
+    font-family: "Baskervville", serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-style: italic;
+}
+
+.login-intro h1 {
+    margin: 0 0 24px;
+    color: #b6b6b6;
+    font-size: clamp(2rem, 4vw, 3rem);
 }
 
 .histoire {
     color: var(--background);
-    font-style: italic;
     font-family: "Baskervville", serif;
+    font-style: italic;
 }
 
-
-.left section p  {
-    margin-bottom: 1.5em;
-    font-size: 1.5em;
-    font-family: "Inter", sans-serif;
-    color: grey;
+.login-intro p {
+    color: #b6b6b6;
+    font-size: 1.1rem;
+    line-height: 1.6;
 }
 
+.login-panel {
+    background: var(--background);
+}
 
-@media screen and (max-width: 768px) {
-    body {
-        display: flex;
-        flex-direction: column;
+.login-form {
+    max-width: 520px;
+}
+
+@media (max-width: 768px) {
+    .login-page {
+        flex-direction: column-reverse;
     }
 
-    .right {
-        order: 1;
-        float: none;
+    .login-intro,
+    .login-panel {
         width: 100%;
+    }
+
+    .login-panel {
         min-height: 100vh;
+        min-height: 100svh;
     }
 
-    .left {
-        order: 2;
-        float: none;
-        width: 100%;
-        min-height: 100vh;
+    .login-intro {
+        padding: 40px 24px;
     }
 
-    .right section {
-        width: 100%;
-    }
-
-    .right form {
-        padding: 30px;
-        width: 70%;
+    .left section {
+        margin-top: 15%;
     }
 }
+
+
