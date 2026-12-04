@@ -1,6 +1,13 @@
 .links-page { width: 70%; margin: 40px auto; }
+.links-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; margin-bottom: 24px; }
 .links-page h1 { margin-bottom: 6px; }
-.links-page .subtitle { color: #555; margin-bottom: 24px; }
+.links-page .subtitle { color: #555; margin-bottom: 0; }
+.link-search { width: 50%; max-width: 540px; margin-top: 4px; }
+.link-search label { display: block; margin-bottom: 8px; font-weight: 600; }
+.link-search-controls { display: flex; align-items: center; gap: 10px; }
+.link-search input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+.link-search button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--btn-hover); color: #fff; font: inherit; cursor: pointer; }
+.link-search-clear { color: var(--nav-a-color); }
 .links-page .empty { padding: 40px; text-align: center; color: #555; }
 .table-wrap { overflow-x: auto; background: #fff; border: 1px solid #ddd; border-radius: 12px; }
 .links-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
@@ -9,4 +16,14 @@
 .links-table tr:last-child td { border-bottom: none; }
 .links-table .orig { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .links-table a { color: inherit; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 24px 0; }
+.pagination-link { display: inline-block; padding: 9px 16px; border: 1px solid #ddd; border-radius: 25px; background: #fff; color: var(--nav-a-color); text-decoration: none; }
+.pagination-link:hover { border-color: var(--btn-hover); background: #f5f5f5; }
+.pagination-link.is-disabled { color: #888; cursor: not-allowed; }
+.pagination-status { color: #555; }
 @media (max-width: 900px) { .links-page { width: 90%; } }
+@media (max-width: 600px) {
+  .links-header { flex-direction: column; gap: 18px; }
+  .link-search { width: 100%; max-width: none; }
+}
+@media (max-width: 500px) { .link-search-controls { flex-wrap: wrap; } .link-search input { flex-basis: 100%; } }
