@@ -1,0 +1,16 @@
+<form class="link-search" action="<%= action %>" method="get" role="search">
+  <label for="link-search-query">Rechercher une URL (origine uniquement)</label>
+  <div class="link-search-controls">
+    <input
+      id="link-search-query"
+      type="search"
+      name="q"
+      value="<%= search %>"
+      placeholder="Ex. https://example.com/page"
+    >
+    <button type="submit">Rechercher</button>
+    <% if (search) { %>
+      <a class="link-search-clear" href="<%= action %>">Réinitialiser</a>
+    <% } %>
+  </div>
+</form>

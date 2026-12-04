@@ -65,6 +65,18 @@ describe('/activity', () => {
     expect(page.text).not.toContain('bob-only');
   });
 
+  test("recherche dans les URLs d'origine sans inclure les liens d'un autre utilisateur", async () => {
+    const a = await loggedAgent('alice-search@test.fr');
+    const b = await loggedAgent('bob-search@test.fr');
+    await shorten(a, 'https://example.com/original-match');
+    await shorten(b, 'https://example.com/original-match-private');
+
+    const page = await a.get('/activity?q=original-match');
+    expect(page.text).toContain('original-match</td>');
+    expect(page.text).not.toContain('original-match-private');
+    expect(page.text).toContain('name="q"');
+  });
+
   test('message si aucun lien', async () => {
     const c = await loggedAgent('empty@test.fr');
     expect((await c.get('/activity')).text).toContain('aucun lien');
@@ -100,6 +112,19 @@ describe('/world', () => {
     expect(res.text).toContain('carol-link');
     expect(res.text).toContain('<td>carol</td>');
     expect(res.text).not.toContain('carol@test.fr');
+  });
+
+  test("recherche uniquement dans les URLs d'origine", async () => {
+    const agent = request(app);
+    const { body } = await shorten(agent, 'https://example.com/origin-search-result');
+
+    const matched = await request(app).get('/world?q=origin-search-result');
+    expect(matched.text).toContain('origin-search-result');
+    expect(matched.text).toContain(`/re/${body.shortCode}`);
+
+    const shortenedOnly = await request(app).get(`/world?q=${body.shortCode}`);
+    expect(shortenedOnly.text).not.toContain('origin-search-result');
+    expect(shortenedOnly.text).toContain('ne correspond');
   });
 
   test('lien anonyme -> "Anonyme"', async () => {

@@ -13,19 +13,24 @@
 <body>
   <%- include('layouts/navbar') %>
   <main class="links-page">
-    <h1>Mon activité</h1>
-    <p class="subtitle">Les liens que vous avez créés et leurs clics.</p>
-    <%- include('layouts/links-table', { emptyText: "Vous n'avez encore créé aucun lien.", showAuthor: false }) %>
+    <div class="links-header">
+      <div class="links-header-copy">
+        <h1>Mon activité</h1>
+        <p class="subtitle">Les liens que vous avez créés et leurs clics.</p>
+      </div>
+      <%- include('layouts/link-search', { action: '/activity', search }) %>
+    </div>
+    <%- include('layouts/links-table', { emptyText: search ? "Aucun lien d'origine ne correspond à votre recherche." : "Vous n'avez encore créé aucun lien.", showAuthor: false }) %>
     <% if (totalPages > 1) { %>
       <nav class="pagination" aria-label="Pagination de mes liens">
         <% if (page > 1) { %>
-          <a class="pagination-link" href="/activity?page=<%= page - 1 %>" rel="prev">Précédent</a>
+          <a class="pagination-link" href="/activity?page=<%= page - 1 %><% if (search) { %>&amp;q=<%= encodeURIComponent(search) %><% } %>" rel="prev">Précédent</a>
         <% } else { %>
           <span class="pagination-link is-disabled" aria-disabled="true">Précédent</span>
         <% } %>
         <span class="pagination-status" aria-current="page">Page <%= page %> sur <%= totalPages %></span>
         <% if (page < totalPages) { %>
-          <a class="pagination-link" href="/activity?page=<%= page + 1 %>" rel="next">Suivant</a>
+          <a class="pagination-link" href="/activity?page=<%= page + 1 %><% if (search) { %>&amp;q=<%= encodeURIComponent(search) %><% } %>" rel="next">Suivant</a>
         <% } else { %>
           <span class="pagination-link is-disabled" aria-disabled="true">Suivant</span>
         <% } %>

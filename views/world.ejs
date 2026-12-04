@@ -13,19 +13,24 @@
 <body>
   <%- include('layouts/navbar') %>
   <main class="links-page">
-    <h1>Le monde des liens</h1>
-    <p class="subtitle">Tous les liens créés par la communauté.</p>
-    <%- include('layouts/links-table', { emptyText: "Aucun lien pour le moment.", showAuthor: true }) %>
+    <div class="links-header">
+      <div class="links-header-copy">
+        <h1>Le monde des liens</h1>
+        <p class="subtitle">Tous les liens créés par la communauté.</p>
+      </div>
+      <%- include('layouts/link-search', { action: '/world', search }) %>
+    </div>
+    <%- include('layouts/links-table', { emptyText: search ? "Aucun lien d'origine ne correspond à votre recherche." : "Aucun lien pour le moment.", showAuthor: true }) %>
     <% if (totalPages > 1) { %>
       <nav class="pagination" aria-label="Pagination des liens">
         <% if (page > 1) { %>
-          <a class="pagination-link" href="/world?page=<%= page - 1 %>" rel="prev">Précédent</a>
+          <a class="pagination-link" href="/world?page=<%= page - 1 %><% if (search) { %>&amp;q=<%= encodeURIComponent(search) %><% } %>" rel="prev">Précédent</a>
         <% } else { %>
           <span class="pagination-link is-disabled" aria-disabled="true">Précédent</span>
         <% } %>
         <span class="pagination-status" aria-current="page">Page <%= page %> sur <%= totalPages %></span>
         <% if (page < totalPages) { %>
-          <a class="pagination-link" href="/world?page=<%= page + 1 %>" rel="next">Suivant</a>
+          <a class="pagination-link" href="/world?page=<%= page + 1 %><% if (search) { %>&amp;q=<%= encodeURIComponent(search) %><% } %>" rel="next">Suivant</a>
         <% } else { %>
           <span class="pagination-link is-disabled" aria-disabled="true">Suivant</span>
         <% } %>

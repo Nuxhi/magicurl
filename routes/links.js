@@ -107,17 +107,19 @@ router.get('/activity', requireAuth, (req, res, next) => {
     const requestedPage = typeof req.query.page === 'string' && /^[1-9]\d*$/.test(req.query.page)
         ? Number(req.query.page)
         : 1;
+    const search = typeof req.query.q === 'string' ? req.query.q.trim() : '';
     const userId = req.session.user.id;
 
-    countLinksByUser(userId, (err, result) => {
+    countLinksByUser(userId, search, (err, result) => {
         if (err) return next(err);
         const totalPages = Math.max(1, Math.ceil(result.total / LINKS_PER_PAGE));
         const page = Math.min(requestedPage, totalPages);
 
-        getLinksByUser(userId, LINKS_PER_PAGE, (page - 1) * LINKS_PER_PAGE, (err, links) => {
+        getLinksByUser(userId, LINKS_PER_PAGE, (page - 1) * LINKS_PER_PAGE, search, (err, links) => {
             if (err) return next(err);
             res.render('activity', {
                 links,
+                search,
                 page,
                 totalPages,
                 baseUrl: `${req.protocol}://${req.get('host')}`
@@ -130,17 +132,19 @@ router.get('/world', (req, res, next) => {
     const requestedPage = typeof req.query.page === 'string' && /^[1-9]\d*$/.test(req.query.page)
         ? Number(req.query.page)
         : 1;
+    const search = typeof req.query.q === 'string' ? req.query.q.trim() : '';
 
-    countAllLinks((err, result) => {
+    countAllLinks(search, (err, result) => {
         if (err) return next(err);
         const totalPages = Math.max(1, Math.ceil(result.total / LINKS_PER_PAGE));
         const page = Math.min(requestedPage, totalPages);
 
-        getAllLinks(LINKS_PER_PAGE, (page - 1) * LINKS_PER_PAGE, (err, rows) => {
+        getAllLinks(LINKS_PER_PAGE, (page - 1) * LINKS_PER_PAGE, search, (err, rows) => {
             if (err) return next(err);
             const links = rows.map(r => ({ ...r, author: displayName(r.email) }));
             res.render('world', {
                 links,
+                search,
                 page,
                 totalPages,
                 baseUrl: `${req.protocol}://${req.get('host')}`
