@@ -5,6 +5,14 @@ const { createUser, getUserByEmail } = require('./bdService');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function startSession(req, res, next, user) { //fonction session
+  req.session.regenerate((err) => {
+    if (err) return next(err);
+    req.session.user = user;
+    res.redirect('/');
+  });
+}
+
 /* GET home page. */
 router.get('/', function(req, res, next) {
   res.render('index');
@@ -26,12 +34,7 @@ router.post('/login', function(req, res, next) {
     bcrypt.compare(password, row.password_hash, (err, ok) => {
       if (err) return next(err);
       if (!ok) return fail();
-      // régénère la session pour éviter la fixation de session
-      req.session.regenerate((err) => {
-        if (err) return next(err);
-        req.session.user = { id: row.id, email: row.email };
-        res.redirect('/');
-      });
+      return startSession(req, res, next, { id: row.id, email: row.email });
     });
   });
 });
@@ -59,11 +62,7 @@ router.post('/register', function(req, res, next) {
         if (err.code === 'SQLITE_CONSTRAINT') return fail('Cette adresse email est déjà utilisée', 409);
         return next(err);
       }
-      req.session.regenerate((err) => {
-        if (err) return next(err);
-        req.session.user = { id, email };
-        res.redirect('/');
-      });
+      return startSession(req, res, next, { id, email });
     });
   });
 });
