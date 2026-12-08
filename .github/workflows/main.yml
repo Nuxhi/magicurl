@@ -27,7 +27,7 @@ jobs:
         run: echo "- ${{ github.event_name }} - " | npm run test
       
   build:
-    name: build en cours
+    name: build et publication de l'image
     runs-on: ubuntu-latest
     needs: test
     permissions:
@@ -35,6 +35,12 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
+
+      #Merci claude car bon 
+      - name: Nom de limage en minuscules
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
+        
       - uses: docker/login-action@v3
         if: github.event_name == 'push'
         with:
@@ -43,9 +49,17 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - run: echo "- ${{ github.actor }} - build en cours "
-      - run: docker build -t ghcr.io/${{ github.repository }}:latest .
+      #- run: docker build -t ghcr.io/${{ github.repository }}:latest .
+      - run: docker build -t "$IMAGE:latest" -t "$IMAGE:${{ github.sha }}" .
+
 
       - run: echo "- ${{ github.actor }} - push en cours "
-      - run: docker push ghcr.io/${{ github.repository }}:latest
+        if: github.event_name == 'push'
+      #- run: docker push ghcr.io/${{ github.repository }}:latest
+      
+      - run: docker push "$IMAGE:latest" #psuh avec le tag latest
+        if: github.event_name == 'push'
+        
+      - run: docker push "$IMAGE:${{ github.sha }}" #mais push aussi avec un tag unique car sinon on écrase le latest a chaque fois et on versionne mal
         if: github.event_name == 'push'
 
