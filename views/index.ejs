@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="/stylesheets/navbar.css">
   <link rel="stylesheet" href="/stylesheets/root.css">
   <link rel="stylesheet" href="/stylesheets/index.css">
+  <link rel="stylesheet" href="/stylesheets/shorturl-modal.css">
+  <script src="/javascripts/app.js" defer></script>
 
   <title>Accueil - Magic Url</title>
 </head>
@@ -29,11 +31,12 @@
 
       <div class="action">
         
-        <form action="/shorturl" method="POST">
+        <form id="shorturl-form" action="/shorturl" method="POST">
           <div class="input">
             <input type="url" name="url" placeholder="Collez votre lien ici" required>
             <button type="submit" class="short-btn">Raccourcir</button>
           </div>
+          <p id="shorturl-error" class="form-error" role="alert" hidden></p>
         </form>
 
         <article>
@@ -92,5 +95,17 @@
     
     </main>
 
+    <dialog id="shorturl-modal" aria-labelledby="shorturl-title" aria-describedby="shorturl-description">
+      <h2 id="shorturl-title">Votre lien est prêt !</h2>
+      <p id="shorturl-description">Partagez votre lien raccourci :</p>
+      <a id="shorturl-result" href="" target="_blank" rel="noopener noreferrer"></a>
+      <p id="shorturl-copy-status" role="status"></p>
+      <div class="shorturl-modal-actions">
+        <button id="shorturl-copy" type="button">Copier le lien</button>
+        <form method="dialog">
+          <button type="submit" autofocus>Fermer</button>
+        </form>
+      </div>
+    </dialog>
 </body>
 </html>
