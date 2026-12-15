@@ -2,10 +2,10 @@ name: CI                          # nom affiché dans l'onglet Actions
 
 on:                               # QUAND
   push:
-    branches: [main]
+    branches: [main,dev]
   pull_request:
-    branches: [main]
-
+    branches: [main,dev]
+    
 jobs:
   test:
     name: tests unitaires et couverture du code
