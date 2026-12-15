@@ -47,13 +47,50 @@ exports.incrementClicks = function(short_code, callback) {
         [short_code], callback);
 };
 
-exports.getLinksByUser = function(userId, callback) {
-    db.all("SELECT id, url, short_code, clicks, created_at FROM links WHERE user_id = ? ORDER BY id DESC",
-        [userId], callback);
+function urlSearchPattern(search) {
+    return `%${search.replace(/[\\%_]/g, '\\$&')}%`;
+}
+
+exports.getLinksByUser = function(userId, limit, offset, search, callback) {
+    const query = search
+        ? `SELECT id, url, short_code, clicks, created_at
+           FROM links WHERE user_id = ? AND url LIKE ? ESCAPE '\\'
+           ORDER BY id DESC LIMIT ? OFFSET ?`
+        : `SELECT id, url, short_code, clicks, created_at
+           FROM links WHERE user_id = ? ORDER BY id DESC LIMIT ? OFFSET ?`;
+    const params = search
+        ? [userId, urlSearchPattern(search), limit, offset]
+        : [userId, limit, offset];
+    db.all(query, params, callback);
 };
 
-exports.getAllLinks = function(callback) {
-    db.all(`SELECT l.id, l.url, l.short_code, l.clicks, l.created_at, u.email
-            FROM links l LEFT JOIN users u ON u.id = l.user_id
-            ORDER BY l.id DESC LIMIT 200`, callback);
+exports.countLinksByUser = function(userId, search, callback) {
+    const query = search
+        ? "SELECT COUNT(*) AS total FROM links WHERE user_id = ? AND url LIKE ? ESCAPE '\\'"
+        : "SELECT COUNT(*) AS total FROM links WHERE user_id = ?";
+    const params = search ? [userId, urlSearchPattern(search)] : [userId];
+    db.get(query, params, callback);
+};
+
+exports.getAllLinks = function(limit, offset, search, callback) {
+    const query = search
+        ? `SELECT l.id, l.url, l.short_code, l.clicks, l.created_at, u.email
+           FROM links l LEFT JOIN users u ON u.id = l.user_id
+           WHERE l.url LIKE ? ESCAPE '\\'
+           ORDER BY l.id DESC LIMIT ? OFFSET ?`
+        : `SELECT l.id, l.url, l.short_code, l.clicks, l.created_at, u.email
+           FROM links l LEFT JOIN users u ON u.id = l.user_id
+           ORDER BY l.id DESC LIMIT ? OFFSET ?`;
+    const params = search
+        ? [urlSearchPattern(search), limit, offset]
+        : [limit, offset];
+    db.all(query, params, callback);
+};
+
+exports.countAllLinks = function(search, callback) {
+    const query = search
+        ? "SELECT COUNT(*) AS total FROM links WHERE url LIKE ? ESCAPE '\\'"
+        : "SELECT COUNT(*) AS total FROM links";
+    const params = search ? [urlSearchPattern(search)] : [];
+    db.get(query, params, callback);
 };
