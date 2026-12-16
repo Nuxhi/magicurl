@@ -13,10 +13,13 @@ Application : http://localhost:3000
 docker exec -it -u root magicurl sh
 ```
 
-## Installer et lancer htop (dans le conteneur)
+## Installer et lancer les outils (dans le conteneur)
 ```sh
-apk add --no-cache htop
-htop
+apk add --no-cache htop iftop iproute2
+htop        # processus, CPU et mémoire (q pour quitter)
+iftop       # trafic réseau en direct (q pour quitter)
+ss -tunap   # ports ouverts et connexions
+ip a        # interfaces et adresses IP
 ```
 
 ## Arrêter, redémarrer, supprimer
