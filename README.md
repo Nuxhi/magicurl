@@ -1,27 +1,30 @@
 # Magic Url
 An application to make shorter URL 
 
-## SOLID 
+## Télécharger et lancer
+```bash
+docker pull ghcr.io/nuxhi/magicurl:latest
+docker run -d --name magicurl -p 3000:3000 ghcr.io/nuxhi/magicurl:latest
+```
+Application : http://localhost:3000
 
-**S — Single Responsibility :** 
-> une classe/un module = une seule raison de changer. Ex. :  service UrlService gère la logique métier, pas l'accès à la base (c'est le rôle du repository) ni le formatage des réponses HTTP (rôle du contrôleur). 
-EN GROS :  Une classe doit avoir une seule responsabilité
+## Ouvrir un shell dans le conteneur
+```bash
+docker exec -it -u root magicurl sh
+```
 
-**O — Open/Closed :** 
->ouvert à l'extension, fermé à la modification. Ex. : ajouter un nouveau "générateur de code" (aléatoire, base62, personnalisé) sans réécrire le code existant, via une interface CodeGenerator.
-EN GROS : Le code doit être ouvert à l’extension, mais fermé à la modification.
+## Installer et lancer htop (dans le conteneur)
+```sh
+apk add --no-cache htop
+htop
+```
 
-**L — Liskov Substitution :**
-> toute sous-classe doit pouvoir remplacer sa classe mère sans casser le programme. Ex. : n'importe quelle implémentation de Shortener doit se comporter de façon cohérente. 
-EN GROS : Une classe fille doit pouvoir remplacer sa classe mère sans casser le programme.
-
-**I — Interface Segregation :** 
->mieux vaut plusieurs petites interfaces qu'une grosse. Ex. : Clickable et Expirable séparés plutôt qu'un méga-contrat UrlFeature. EN 
-GROS : Il vaut mieux avoir plusieurs petites interfaces spécialisées qu’une grosse interface générale.
-
-**D — Dependency Inversion :** 
->dépendre des abstractions, pas des implémentations. Ex. : ton service reçoit un UrlRepository (interface), pas une instance directe de PostgreSQL — indispensable pour mocker la base dans tes tests unitaires du pipeline CI ! 
-EN GROS ; Les modules doivent dépendre d’abstractions plutôt que d’implémentations concrètes.
+## Arrêter, redémarrer, supprimer
+```bash
+docker stop magicurl
+docker start magicurl
+docker rm -f magicurl
+```
 
 
 ## CI-CD : 
