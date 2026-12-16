@@ -1,0 +1,6 @@
+# Vérifie MagicURL toutes les 5 minutes et redémarre le conteneur s'il ne répond plus.
+# __PROJECT_DIR__ est remplacé à l'installation par le dossier du projet, où qu'il soit.
+# Installation, depuis la racine du projet (remplace le crontab actuel) :
+#   sed "s#__PROJECT_DIR__#$(pwd)#" scripts/magicurl.cron | crontab -
+# Vérification : crontab -l
+*/5 * * * * /bin/bash __PROJECT_DIR__/scripts/healthcheck.sh
