@@ -65,3 +65,20 @@ jobs:
         
       - run: docker push "$IMAGE:${{ github.sha }}" #mais push aussi avec un tag unique car sinon on écrase le latest a chaque fois et on versionne mal
         if: env.PUBLISH == 'true'
+
+deploy:
+    name: déploiement sur la VM
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            docker pull ghcr.io/nuxhi/magicurl:latest
+            docker stop magicurl || true
+            docker rm magicurl || true
+            docker run -d --name magicurl -p 80:3000 --restart unless-stopped ghcr.io/nuxhi/magicurl:latest
