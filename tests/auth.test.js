@@ -24,7 +24,7 @@ describe('inscription', () => {
   test('email insensible à la casse', async () => {
     await request(app).post('/register').type('form').send(creds('Case@Test.fr'));
     const res = await request(app).post('/register').type('form').send(creds('case@test.fr'));
-    expect(res.status).toBe(201);
+    expect(res.status).toBe(409);
   });
 
   test.each([
