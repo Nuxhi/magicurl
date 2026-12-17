@@ -13,6 +13,9 @@ yarn.lock
 .nyc_output
 coverage
 
+# Log du healthcheck cron (scripts/healthcheck.sh)
+magicurl.log
+
 # Benchmarking
 benchmarks/graphs
 

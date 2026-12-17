@@ -1,0 +1,4 @@
+# Les scripts shell gardent des fins de ligne Unix, même sur une copie Windows :
+# sinon bash (WSL, Linux) plante sur les retours chariot.
+*.sh text eol=lf
+*.cron text eol=lf
